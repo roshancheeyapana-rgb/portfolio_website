@@ -306,3 +306,14 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
   .j-roles li:hover, .j-roles li:first-child:hover { background: transparent; border-color: var(--accent); color: #fff; }
   .j-roles li:hover svg { color: var(--accent); }
 }
+
+/* role chips joined into one segmented button */
+.j-roles { display: inline-flex; flex-direction: column; align-items: stretch; gap: 0; margin-left: auto; border: 1px solid #3a3a3a; border-radius: 22px; overflow: hidden; background: #161616; }
+.j-roles li, .j-roles li:first-child, .j-roles li:hover, .j-roles li:first-child:hover { border: 0; border-radius: 0; background: transparent; padding: .7rem 1.1rem; justify-content: flex-start; }
+.j-roles li + li { border-top: 1px solid #2c2c2c; }
+@media (hover: hover) { .j-roles li:hover, .j-roles li:first-child:hover { background: #222; border-color: #2c2c2c; } }
+@media (max-width: 899px) {
+  .j-hero-side.right { display: flex; justify-content: center; }
+  .j-roles { margin: 0 auto; min-width: 240px; }
+  .j-roles li, .j-roles li:first-child { justify-content: center; }
+}
