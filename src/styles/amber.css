@@ -230,3 +230,55 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
   .j-about-photo { padding: .7rem; border-radius: 24px; }
   .j-about-badge { font-size: .74rem; padding: .45rem .8rem; max-width: 92%; white-space: normal; text-align: center; }
 }
+
+/* about photo: dark shaded card with the cutout, no amber frame */
+.j-about-photo { background: linear-gradient(180deg, #232323 0%, #121212 60%, #0a0a0a 100%); border: 1px solid var(--border); padding: 0; border-radius: 30px; overflow: visible; position: relative; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.j-about-shade { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; background: radial-gradient(60% 45% at 50% 32%, rgba(255,255,255,.1), transparent 70%), radial-gradient(70% 40% at 50% 100%, rgba(255,159,10,.14), transparent 70%); }
+.j-about-shade::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(closest-side, #000, transparent); -webkit-mask-image: radial-gradient(closest-side, #000, transparent); }
+.j-about-photo img { position: relative; border-radius: 30px 30px 28px 28px; aspect-ratio: 4 / 5; object-fit: contain; object-position: bottom; padding: 1.5rem 1.25rem 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
+@media (max-width: 480px) { .j-about-photo { padding: 0; } }
+
+/* mobile hero fixes: hide the contact label, single stat card full width, hover only for pointers */
+.j-roles li:hover, .j-roles li:hover svg { background: inherit; }
+.j-roles li:hover { background: #1e1e1e; border-color: var(--border); color: #fff; }
+.j-roles li:hover svg { color: var(--accent); }
+.j-roles li:first-child, .j-roles li:first-child:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+.j-roles li:first-child svg, .j-roles li:first-child:hover svg { color: #111; }
+@media (hover: hover) {
+  .j-roles li:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+  .j-roles li:hover svg { color: #111; }
+}
+@media (max-width: 899px) {
+  html[data-theme] .j-side-label.eyebrow { display: none; }
+  .j-hero-stats { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .j-hstat { flex-direction: row; align-items: center; gap: .9rem; text-align: left; }
+  .j-hstat strong { font-size: 1.7rem; min-width: 2.6ch; }
+}
+
+/* About photo: no card, the cutout sits straight on the section background */
+.j-about-photo, .j-about-photo:hover { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.j-about-shade { display: none; }
+.j-about-photo img { padding: 0; border-radius: 0; filter: drop-shadow(0 24px 34px rgba(0,0,0,.55)); }
+.j-about-badge .status-dot { flex: none; }
+@media (max-width: 899px) { .j-about-photo { margin-bottom: 2.6rem; } }
+@media (max-width: 480px) {
+  .j-about-badge { display: inline-block; max-width: 100%; width: max-content; line-height: 1.35; padding: .5rem .8rem; font-size: .72rem; }
+  .j-about-badge .status-dot { display: inline-block; vertical-align: middle; margin: -2px .45rem 0 0; }
+}
+
+/* Services: all rows inside one card, divided by hairlines */
+.j-acc { gap: 0; background: #1e1e1e; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+.j-acc > li { border-radius: 0; border: 0; border-top: 1px solid var(--border); background: transparent; }
+.j-acc > li:first-child { border-top: 0; }
+.j-acc > li.is-open { background: var(--accent); border-color: var(--accent); }
+.j-acc > li.is-open + li { border-top-color: transparent; }
+
+/* Mobile hero contact block: compact single stat line */
+@media (max-width: 899px) {
+  .j-hero-stats { max-width: 360px; }
+  .j-hstat { justify-content: center; padding: .85rem 1.1rem; }
+  .j-hstat small { display: none; }
+  .j-hstat div { display: flex; align-items: center; }
+  .j-hstat b { font-size: .95rem; }
+  .j-hstat strong { min-width: 0; }
+}

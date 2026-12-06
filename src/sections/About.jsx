@@ -8,7 +8,8 @@ export default function About() {
     <section id="about" className="section section-alt j-about" aria-labelledby="about-title">
       <div className="container j-about-grid">
         <Reveal className="j-about-photo">
-          <img src={`${import.meta.env.BASE_URL}images/profile.jpg`} alt={profile.photoAlt} loading="lazy" />
+          <span className="j-about-shade" aria-hidden="true" />
+          <img src={profile.photo} alt={profile.photoAlt} loading="lazy" />
           <p className="j-about-badge"><span className="status-dot" aria-hidden="true" /> {profile.availability}</p>
         </Reveal>
         <div>
