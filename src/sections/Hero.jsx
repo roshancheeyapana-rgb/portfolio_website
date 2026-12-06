@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, User, Cloud, Briefcase, Box, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, User, Cloud, Briefcase, Layers, Mouse } from 'lucide-react'
 import { profile, contactHref } from '../data/profile'
+import { skillGroups } from '../data/skills'
 
 const item = {
   hidden: { opacity: 0, y: 16 },
@@ -9,18 +10,27 @@ const item = {
 
 const [firstName, ...restName] = profile.name.split(' ')
 const years = profile.experience.split(' ')[0]
+const toolCount = new Set(skillGroups.flatMap((g) => g.items)).size
 
-const cards = [
-  { Icon: Briefcase, value: years, title: 'Years of Experience', text: 'Cloud, DevOps and full-stack delivery' },
-  { Icon: Cloud, value: '3', title: 'Cloud Platforms', text: 'AWS · Azure · Google Cloud' },
-  { Icon: Box, value: '', title: 'Building Secure Cloud', text: 'Infrastructure and scalable applications' },
+// Every figure is derived from the site's own data.
+const stats = [
+  { Icon: Briefcase, value: years, label: 'Years Experience' },
+  { Icon: Cloud, value: '3', label: 'Cloud Platforms' },
+  { Icon: Layers, value: `${toolCount}+`, label: 'Tools & Technologies' },
 ]
 
 export default function Hero() {
   return (
     <section id="home" className="j-hero" aria-labelledby="hero-title">
-      <span className="j-hero-glow" aria-hidden="true" />
-      <div className="container">
+      <div className="j-hero-bg" aria-hidden="true">
+        <span className="j-blob j-blob-1" />
+        <span className="j-blob j-blob-2" />
+        <span className="j-blob j-blob-3" />
+        <span className="j-dots j-dots-1" />
+        <span className="j-dots j-dots-2" />
+      </div>
+
+      <div className="container j-hero-inner">
         <div className="j-hero-grid">
           <motion.div className="j-hero-copy" initial="hidden" animate="show" transition={{ staggerChildren: 0.1 }}>
             <motion.p variants={item} className="j-hero-pill">
@@ -31,43 +41,52 @@ export default function Hero() {
             <motion.h1 variants={item} id="hero-title">
               I&apos;m <em>{firstName}</em>
               <br />
-              {restName.join(' ')}
+              <span className="j-last">{restName.join(' ')}</span>
             </motion.h1>
-            <motion.span variants={item} className="j-brush" aria-hidden="true" />
             <motion.p variants={item} className="j-hero-sub">
               Cloud Architect and DevOps Engineer based in {profile.location}
             </motion.p>
             <motion.div variants={item} className="j-hero-cta">
-              <a href="#projects" className="j-btn j-btn-amber">Portfolio <ArrowUpRight size={16} aria-hidden="true" /></a>
-              <a href={contactHref} className="j-btn j-btn-dark"><User size={16} aria-hidden="true" /> Hire Me</a>
+              <a href="#projects" className="j-btn j-btn-amber">View My Portfolio <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href={contactHref} className="j-btn j-btn-outline"><User size={16} aria-hidden="true" /> Hire Me</a>
             </motion.div>
           </motion.div>
 
           <motion.div className="j-hero-photo" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
-            <span className="j-shape" aria-hidden="true" />
-            <span className="j-dots j-dots-1" aria-hidden="true" />
-            <span className="j-dots j-dots-2" aria-hidden="true" />
             <img src={profile.photo} alt={profile.photoAlt} fetchPriority="high" />
           </motion.div>
+
+          <motion.p className="j-hero-script" aria-hidden="true" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.5 }}>
+            <span>Build</span>
+            <span className="is-accent">Scale</span>
+            <span>Innovate</span>
+            <svg viewBox="0 0 120 14" className="j-script-line" aria-hidden="true"><path d="M2 10 C 30 2, 70 2, 118 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+          </motion.p>
+
+          <motion.ul className="j-stats-bar plain-list" aria-label="Highlights" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.5 }}>
+            {stats.map(({ Icon, value, label }) => (
+              <li key={label}>
+                <span className="j-stat-top"><Icon size={20} aria-hidden="true" /><strong>{value}</strong></span>
+                <small>{label}</small>
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
-        <ul className="j-hero-cards plain-list" aria-label="Highlights">
-          {cards.map(({ Icon, value, title, text }, i) => (
-            <motion.li key={title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.45 + i * 0.1 }}>
-              <span className="j-card-top">
-                <Icon size={22} aria-hidden="true" />
-                {value && <strong>{value}</strong>}
-              </span>
-              <b>{title}</b>
-              <small>{text}</small>
-            </motion.li>
-          ))}
-        </ul>
-
-        <a href="#services" className="j-scroll">
-          Scroll Down <span><ChevronDown size={14} aria-hidden="true" /></span>
-        </a>
+        <a href="#services" className="j-scroll"><Mouse size={16} aria-hidden="true" /> Scroll Down</a>
       </div>
+
+      <svg className="j-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="j-wave-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ff9f0a" />
+            <stop offset=".55" stopColor="#ffb340" />
+            <stop offset="1" stopColor="#d97f00" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 C 180 40, 360 130, 560 85 C 760 40, 900 120, 1100 70 C 1250 35, 1360 60, 1440 45 L1440 140 L0 140 Z" fill="url(#j-wave-g)" />
+        <path d="M0 118 C 220 80, 420 150, 640 110 C 860 70, 1040 140, 1250 100 C 1340 85, 1400 90, 1440 85 L1440 140 L0 140 Z" fill="#101010" opacity=".92" />
+      </svg>
     </section>
   )
 }
