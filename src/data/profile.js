@@ -44,17 +44,6 @@ export const profile = {
   formEndpoint: '',
 }
 
-// Logos shown under the hero buttons (files in public/images/tech/). Edit freely.
-export const techLogos = [
-  { name: 'AWS', file: 'aws.svg', showLabel: false },
-  { name: 'Azure', file: 'azure.svg' },
-  { name: 'Google Cloud', file: 'gcp.svg' },
-  { name: 'Docker', file: 'docker.svg' },
-  { name: 'Kubernetes', file: 'kubernetes.svg' },
-  { name: 'Jenkins', file: 'jenkins.svg' },
-  { name: 'GitHub', file: 'github.svg' },
-]
-
 // Contact is by email (no on-page form).
 export const contactHref = `mailto:${profile.email}`
 export const contactLinks = [
@@ -71,11 +60,4 @@ export const navLinks = [
   { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-]
-
-export const processSteps = [
-  { title: 'Discover', text: 'Understand goals, requirements, and constraints.' },
-  { title: 'Plan', text: 'Define architecture, tools, security, and delivery milestones.' },
-  { title: 'Build', text: 'Develop, automate, test, and deploy.' },
-  { title: 'Improve', text: 'Monitor, document, optimize, and support.' },
 ]

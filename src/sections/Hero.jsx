@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Rocket, User, Star, Cloud, Code2, MapPin } from 'lucide-react'
-import { profile, techLogos } from '../data/profile'
+import { profile } from '../data/profile'
 
 const item = {
   hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 }
-const base = import.meta.env.BASE_URL
 
 // Large rotating role headline. Static for reduced-motion users.
 function RotatingRole() {
@@ -88,15 +87,6 @@ export default function Hero() {
             <a href="#projects" className="btn btn-primary"><Rocket size={17} aria-hidden="true" /> View My Work <ArrowRight size={15} aria-hidden="true" /></a>
             <a href="#profile" className="btn btn-ghost"><User size={17} aria-hidden="true" /> View Profile</a>
           </motion.div>
-          <motion.p variants={item} className="tech-label">Technologies I work with</motion.p>
-          <motion.ul variants={item} className="tech-logos" aria-label="Core technologies">
-            {techLogos.map((t, k) => (
-              <motion.li key={t.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.5 + k * 0.06 }}>
-                <img src={`${base}images/tech/${t.file}`} alt={t.showLabel === false ? t.name : ''} loading="lazy" />
-                {t.showLabel !== false && <span>{t.name}</span>}
-              </motion.li>
-            ))}
-          </motion.ul>
         </motion.div>
 
         <motion.aside className="glance" aria-label="At a glance" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
