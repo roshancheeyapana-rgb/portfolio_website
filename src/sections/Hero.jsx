@@ -82,7 +82,7 @@ export default function Hero() {
           <motion.div className="j-hero-side right" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
             <div className="j-quote">
               <Quote size={22} aria-hidden="true" />
-              <p>{profile.heroHeading}</p>
+              <p>Building <em>secure cloud infrastructure</em> and <em>scalable applications</em>.</p>
             </div>
             <ul className="j-roles" aria-label="Roles">
               {roles.map(({ label, Icon }) => (
