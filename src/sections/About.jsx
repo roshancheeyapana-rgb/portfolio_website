@@ -1,44 +1,28 @@
-import { ArrowRight, Cloud, Server, Hexagon } from 'lucide-react'
+import { ArrowUpRight, MessageCircle } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import Icon from '../components/Icon'
-import { profile } from '../data/profile'
-
-const highlights = [
-  { icon: 'Cloud', title: 'Cloud Architecture', text: 'Design and implementation on AWS, Azure and GCP' },
-  { icon: 'Workflow', title: 'DevOps & CI/CD', text: 'Automate, deploy and monitor at scale' },
-  { icon: 'Code2', title: 'Full-Stack Development', text: 'Build modern web applications' },
-  { icon: 'ShieldCheck', title: 'Secure & Scalable', text: 'Implement secure and highly available systems' },
-]
+import StatsBand from '../components/StatsBand'
+import { profile, contactHref } from '../data/profile'
 
 export default function About() {
   return (
     <section id="about" className="section section-alt j-about" aria-labelledby="about-title">
       <div className="container j-about-grid">
-        <div className="j-about-copy">
-          <SectionHeading id="about-title" eyebrow="About me" title="Turning ideas into scalable solutions" accentWords={2} />
-          <p className="muted">{profile.intro[0]}</p>
-          <a href="#journey" className="j-btn j-btn-outline">Learn More <ArrowRight size={16} aria-hidden="true" /></a>
-        </div>
-
-        <ul className="j-about-cards plain-list">
-          {highlights.map((h, i) => (
-            <Reveal as="li" key={h.title} delay={0.05 + i * 0.07}>
-              <span className="j-about-ico"><Icon name={h.icon} size={22} /></span>
-              <b>{h.title}</b>
-              <small>{h.text}</small>
-            </Reveal>
-          ))}
-        </ul>
-
-        <Reveal className="j-about-art" aria-hidden="true" delay={0.2}>
-          <span className="j-art-glow" />
-          <Cloud className="j-art-cloud" size={150} strokeWidth={1.4} />
-          <Server className="j-art-server" size={64} strokeWidth={1.4} />
-          <Hexagon className="j-art-hex j-art-hex-1" size={26} />
-          <Hexagon className="j-art-hex j-art-hex-2" size={18} />
-          <Hexagon className="j-art-hex j-art-hex-3" size={34} />
+        <Reveal className="j-about-photo">
+          <img src={`${import.meta.env.BASE_URL}images/profile.jpg`} alt={profile.photoAlt} loading="lazy" />
+          <p className="j-about-badge"><span className="status-dot" aria-hidden="true" /> {profile.availability}</p>
         </Reveal>
+        <div>
+          <SectionHeading id="about-title" eyebrow="About me" title={`Who is ${profile.name}?`} accentWords={2} />
+          {profile.intro.map((p) => <p className="muted" key={p}>{p}</p>)}
+          <StatsBand />
+          <div className="j-about-actions">
+            <a href={contactHref} className="j-btn j-btn-amber">Hire Me <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener noreferrer" className="j-btn j-btn-dark">
+              <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

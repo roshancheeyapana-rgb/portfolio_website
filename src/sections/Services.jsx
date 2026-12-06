@@ -4,7 +4,6 @@ import { Plus } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { services } from '../data/services'
-import { contactHref } from '../data/profile'
 
 // Accordion list: one service open at a time, the open row is filled amber.
 export default function Services() {
@@ -17,7 +16,6 @@ export default function Services() {
           eyebrow="My services"
           title="How I bring ideas to production"
           accentWords={2}
-          action={{ href: contactHref, label: 'Start a project' }}
         />
         <Reveal>
           <ul className="j-acc">
