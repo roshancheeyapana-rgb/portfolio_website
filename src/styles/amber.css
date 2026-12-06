@@ -282,3 +282,6 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
   .j-hstat b { font-size: .95rem; }
   .j-hstat strong { min-width: 0; }
 }
+
+/* social icons sit directly above the stat card now */
+.j-social { margin-bottom: 1.25rem; }

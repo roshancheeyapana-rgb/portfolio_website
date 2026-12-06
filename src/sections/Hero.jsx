@@ -64,7 +64,6 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
-            <p className="j-avail"><span className="status-dot" aria-hidden="true" /> Available for new projects</p>
             <div className="j-hero-stats">
               <div className="j-hstat">
                 <strong>{profile.experience.split(' ')[0]}</strong>
