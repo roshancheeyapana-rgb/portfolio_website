@@ -175,3 +175,20 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
   .commit-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) { .commit-card:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* hero left block: contact icons, availability and stat cards */
+.j-side-label.eyebrow { margin-bottom: .75rem !important; }
+.j-social { margin-bottom: 1rem; }
+.j-social a { width: 44px; height: 44px; }
+.j-avail { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem; font-size: .8rem; font-weight: 600; color: var(--text-muted); }
+.j-avail .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); animation: availPulse 2.2s ease-in-out infinite; }
+@keyframes availPulse { 0%, 100% { box-shadow: 0 0 0 3px var(--accent-soft); } 50% { box-shadow: 0 0 0 7px rgba(255,159,10,.06); } }
+.j-hero-stats { display: grid; gap: .6rem; }
+.j-hstat { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 16px; background: rgba(30,30,30,.75); backdrop-filter: blur(6px); transition: border-color .2s, transform .2s; }
+.j-hstat:hover { border-color: var(--accent-line); transform: translateX(3px); }
+.j-hstat strong { font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; color: var(--accent); min-width: 2.6ch; }
+.j-hstat b { display: block; color: #fff; font-size: .9rem; margin-bottom: .1rem; }
+.j-hstat small { color: var(--text-muted); font-size: .78rem; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .j-avail .status-dot { animation: none; } }
+@media (max-width: 899px) { .j-hero-stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .j-hero-stats { grid-template-columns: 1fr; } }
