@@ -33,9 +33,9 @@ export default function Hero() {
             <Sparkles className="title-spark" size={30} aria-hidden="true" />
           </motion.h1>
           <motion.p variants={item} className="j-hero-sub">
-            <span className="j-sub-role">Cloud Architect</span>
-            <span className="j-sub-amp" aria-hidden="true">&amp;</span>
-            <span className="j-sub-role">DevOps Engineer</span>
+            <span className="j-sub-role">Cloud Architect<i className="j-sub-amp" aria-hidden="true">·</i></span>
+            <span className="j-sub-role">DevOps Engineer<i className="j-sub-amp" aria-hidden="true">·</i></span>
+            <span className="j-sub-role">Full-Stack Developer</span>
             <span className="j-sub-sep" aria-hidden="true" />
             <span className="j-sub-loc"><MapPin size={15} aria-hidden="true" /> {profile.location}</span>
           </motion.p>
