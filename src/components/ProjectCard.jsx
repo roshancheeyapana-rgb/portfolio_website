@@ -12,7 +12,9 @@ export default function ProjectCard({ project, index }) {
   const [broken, setBroken] = useState(false)
   const href = `#/project/${project.id}`
   const base = import.meta.env.BASE_URL
-  const showImage = project.image && !broken
+  // Cards use the single `image`, or fall back to the first diagram in `images`.
+  const cover = project.image || project.images?.[0]?.src
+  const showImage = cover && !broken
   return (
     <motion.li
       className="card j-proj"
@@ -25,7 +27,13 @@ export default function ProjectCard({ project, index }) {
     >
       <a href={href} className="j-proj-media" aria-label={`View details: ${project.title}`}>
         {showImage ? (
-          <img src={`${base}${project.image.replace(/^\//, '')}`} alt="" loading="lazy" onError={() => setBroken(true)} />
+          <img
+            src={`${base}${cover.replace(/^\//, '')}`}
+            alt=""
+            loading="lazy"
+            onError={() => setBroken(true)}
+            style={project.imageFit === 'contain' ? { objectFit: 'contain', background: project.imageBg || '#101010' } : undefined}
+          />
         ) : (
           <span className="j-proj-cover"><Icon name={ICONS[project.category[0]] || 'Cloud'} size={40} /></span>
         )}

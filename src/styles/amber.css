@@ -405,3 +405,12 @@ html[data-theme] .nav-mobile a.active svg { background: var(--accent); color: #1
 .j-proj-view { position: absolute; right: .75rem; bottom: .75rem; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: 999px; background: var(--accent); color: #111; font-size: .8rem; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.35); transition: transform .2s, background .2s; }
 .j-proj:hover .j-proj-view { transform: translateY(-2px); background: #ffb340; }
 .j-proj-media:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* project cards: text spans the full card now that the corner arrow is gone */
+.j-proj h3, .j-proj p { padding-right: .35rem; }
+
+/* journey rows: period pill under the title on small screens */
+@media (max-width: 600px) {
+  .j-jrow-top { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  details.j-jrow summary .org::after { white-space: nowrap; }
+}

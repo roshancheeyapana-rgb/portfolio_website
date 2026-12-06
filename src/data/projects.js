@@ -17,9 +17,9 @@ export const projects = [
     label: 'Azure · CI/CD · Kubernetes · Secure & scalable deployment',
     image: 'images/projects/azure-aks-cicd.png',
     imageAlt: 'Azure DevOps CI/CD architecture: Azure Repos, pull-request validation, PR/CI/CD pipelines, Key Vault, Container Registry, AKS staging and production with an approval gate, and Azure monitoring.',
-    summary: 'End-to-end Azure DevOps pipelines that validate, build, containerise and deploy applications to AKS staging and production with an approval gate.',
+    summary: 'End-to-end Azure DevOps pipelines that validate, build, containerize and deploy applications to AKS staging and production with an approval gate.',
     problem:
-      'Automate the full software delivery lifecycle for containerised applications on Azure: source control, pull-request validation, build and test, image publishing, staged deployment with release approval, and monitoring, so releases are consistent, secure and repeatable.',
+      'Automate the full software delivery lifecycle for containerized applications on Azure: source control, pull-request validation, build and test, image publishing, staged deployment with release approval, and monitoring, so releases are consistent, secure and repeatable.',
     solution:
       'Code lives in Azure Repos with branch policies that require a PR pipeline (build check, security scan, unit tests) to pass before merge. On merge, the CI pipeline pulls secrets from Azure Key Vault, builds and tests the app, builds a Docker image tagged with the build ID and pushes it to Azure Container Registry. The CD pipeline deploys that image to the AKS staging environment, runs health checks and acceptance tests, then waits at an approval gate before promoting the same image to AKS production. Azure Monitor, Application Insights and a Log Analytics workspace collect platform metrics, application telemetry and logs for both environments.',
     architecture: [
@@ -142,7 +142,7 @@ export const projects = [
     label: 'AWS · GitHub Actions · React on S3 · FastAPI on ECS Fargate',
     image: 'images/projects/aws-github-actions-ecs.png',
     imageAlt: 'AWS CI/CD pipeline with GitHub Actions: developers push to a GitHub repository; a frontend pipeline builds React and deploys to Amazon S3 served via Route 53; a backend pipeline authenticates with OIDC, builds a Docker image, pushes it to Amazon ECR and updates an ECS Fargate service behind an Application Load Balancer in private multi-AZ subnets with RDS PostgreSQL and ElastiCache Redis; CloudWatch, CloudTrail and CloudWatch Alarms provide monitoring.',
-    summary: 'Separate GitHub Actions pipelines deploy a React frontend to Amazon S3 and a Dockerised FastAPI backend through Amazon ECR to ECS Fargate, authenticated with OIDC instead of stored AWS keys.',
+    summary: 'Separate GitHub Actions pipelines deploy a React frontend to Amazon S3 and a Dockerized FastAPI backend through Amazon ECR to ECS Fargate, authenticated with OIDC instead of stored AWS keys.',
     problem:
       'Manual deployments of a frontend and a backend mean repetitive build, package, upload and release steps, configuration mistakes and an inconsistent release process. The goal was to automate both deployments from a single GitHub repository, package the backend as a container, authenticate to AWS without long-lived access keys, run the backend privately across multiple Availability Zones and keep monitoring and audit logs central.',
     solution:
@@ -205,7 +205,7 @@ export const projects = [
     imageAlt: 'AWS architecture overview: developers via Citrix Workspace and application users via Netskope pass an access-control point into a VPC; an Application Load Balancer routes to a React container on ECS Fargate in a frontend private subnet and to Conops, SIB and Auth containers on ECS Fargate in a backend private subnet with ElastiCache; IAM, Secrets Manager, CloudWatch, Managed Grafana, email notifications and Systems Manager support the workloads; a public subnet with NAT Gateway and Internet Gateway reaches external IRR and VSG data provider APIs.',
     summary: 'Enterprise application platform on AWS: React frontend and three backend services as Docker containers on ECS Fargate in private subnets, with IAM, Secrets Manager, ElastiCache, CloudWatch, Managed Grafana and controlled egress to external data provider APIs.',
     problem:
-      'Host an enterprise application with separately organised frontend and backend workloads inside a defined VPC boundary. Developers and application users need controlled access paths, private workloads must stay off the public internet, the backend must reach approved external data provider APIs (IRR and VSG), and operations need centralised secrets, monitoring and management.',
+      'Host an enterprise application with separately organized frontend and backend workloads inside a defined VPC boundary. Developers and application users need controlled access paths, private workloads must stay off the public internet, the backend must reach approved external data provider APIs (IRR and VSG), and operations need centralized secrets, monitoring and management.',
     solution:
       'Developers reach the platform through Citrix Workspace and application users through Netskope; both pass an access-control point before entering the VPC, while the direct internet path is blocked. An Application Load Balancer routes to a React target group and to Conops, SIB and Auth target groups. The React frontend runs as a Docker container on Amazon ECS with AWS Fargate in a frontend private subnet; the three backend services run as separate Fargate containers in a backend private subnet, each with its own security group and Amazon ElastiCache for caching. AWS IAM and Secrets Manager provide permissions and runtime secrets, CloudWatch collects logs and metrics that feed Amazon Managed Grafana dashboards and email notifications, and AWS Systems Manager supports operational management. A public subnet with a VPC NAT Gateway and Internet Gateway gives the backend a controlled egress path to the external IRR and VSG APIs.',
     architecture: [
@@ -265,6 +265,8 @@ export const projects = [
     type: 'CI/CD Automation',
     label: 'Azure · Data Factory · Git mode · Build & release pipelines',
     image: 'images/projects/azure-adf-cicd.png',
+    imageFit: 'contain', // the diagram is wide; show it whole on its own navy background
+    imageBg: '#142e50',
     imageAlt: 'Azure Data Factory CI/CD: two developers work in ADF Studio in Git mode on feature branches that merge into the master branch; a build pipeline generates an ARM template; a release pipeline deploys it to ADF Dev, ADF Test and ADF Prod.',
     summary: 'Git-based development for Azure Data Factory: feature branches merge into master, a build pipeline produces an ARM template artifact and a release pipeline promotes it through Dev, Test and Production.',
     problem:
@@ -282,7 +284,7 @@ export const projects = [
     tools: ['Microsoft Azure', 'Azure Data Factory', 'Azure Data Factory Studio', 'Git', 'Azure DevOps', 'Azure Pipelines', 'ARM templates', 'Release pipelines'],
     security: [
       'Master branch protected; pull-request review before merge',
-      'Production deployments restricted to authorised approvers',
+      'Production deployments restricted to authorized approvers',
       'Separate service connections with least-privilege permissions per environment',
       'Credentials and secrets kept out of Git and supplied through secure variables or a secret store',
       'Environment-specific configuration kept apart from the shared deployment template',
