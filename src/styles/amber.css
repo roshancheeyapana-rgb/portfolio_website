@@ -306,6 +306,3 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
   .j-roles li:hover, .j-roles li:first-child:hover { background: transparent; border-color: var(--accent); color: #fff; }
   .j-roles li:hover svg { color: var(--accent); }
 }
-
-/* quote: key phrases highlighted in amber */
-.j-quote p em { font-style: normal; color: var(--accent); }
