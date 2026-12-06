@@ -285,3 +285,24 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
 
 /* social icons sit directly above the stat card now */
 .j-social { margin-bottom: 1.25rem; }
+
+/* experience stat: plain figure above its label, no card */
+.j-hero-stats { gap: 0; }
+.j-hstat, .j-hstat:hover { background: transparent; border: 0; box-shadow: none; padding: 0; flex-direction: column; align-items: flex-start; gap: .2rem; text-align: left; }
+.j-hstat strong { font-size: 2.6rem; line-height: 1; min-width: 0; }
+.j-hstat div { display: block; }
+.j-hstat b { display: block; font-size: 1rem; }
+.j-hstat small { display: block; margin-top: .15rem; }
+@media (max-width: 899px) {
+  .j-hero-stats { max-width: none; }
+  .j-hstat { align-items: center; text-align: center; padding: 0; }
+  .j-hstat strong { font-size: 2.2rem; }
+}
+
+/* role chips: all outlined, none filled */
+.j-roles li, .j-roles li:first-child, .j-roles li:hover, .j-roles li:first-child:hover { background: transparent; border: 1px solid #3a3a3a; color: #fff; }
+.j-roles li svg, .j-roles li:first-child svg, .j-roles li:hover svg, .j-roles li:first-child:hover svg { color: var(--accent); }
+@media (hover: hover) {
+  .j-roles li:hover, .j-roles li:first-child:hover { background: transparent; border-color: var(--accent); color: #fff; }
+  .j-roles li:hover svg { color: var(--accent); }
+}
