@@ -1,0 +1,35 @@
+:root {
+  /* Colors (all text pairs meet WCAG AA on their backgrounds) */
+  --bg: #0b1220;
+  --bg-alt: #0e1627;
+  --surface: #121c30;
+  --surface-2: #17233b;
+  --border: #243350;
+  --text: #e8edf6;
+  --text-muted: #a3b0c7;
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --violet: #818cf8;
+  --on-accent: #06121f;
+  --danger: #fca5a5;
+  --success: #86efac;
+
+  /* Typography */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing + shape */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --section-y: clamp(3.5rem, 8vw, 6.5rem);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --container: 1160px;
+  --nav-h: 64px;
+
+  /* Breakpoints (reference): 640px, 900px, 1100px */
+}
