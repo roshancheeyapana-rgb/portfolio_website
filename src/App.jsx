@@ -11,6 +11,7 @@ import ProfileTabs from './sections/ProfileTabs'
 import Services from './sections/Services'
 import Skills from './sections/Skills'
 import Projects from './sections/Projects'
+import ClientValue from './sections/ClientValue'
 import CaseStudy from './pages/CaseStudy'
 
 export default function App() {
@@ -54,6 +55,7 @@ export default function App() {
             <Services />
             <Skills />
             <Projects />
+            <ClientValue />
           </>
         )}
       </main>
