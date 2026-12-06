@@ -6,6 +6,7 @@ import './styles/theme.css'
 import './styles/cinematic.css'
 import './styles/neutral.css'
 import './styles/mono.css'
+import './styles/amber.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

@@ -9,6 +9,11 @@ export const profileDetails = [
   { label: 'Certification', value: 'AWS Certified Solutions Architect – Associate (2020 – 2024)' },
 ]
 
+export const education = [
+  { title: 'B.E., Electronics and Communication Engineering', org: 'SDM Institute of Technology', period: '2016 – 2019' },
+  { title: 'AWS Certified Solutions Architect – Associate', org: 'Amazon Web Services', period: '2020 – 2024' },
+]
+
 export const experience = [
   {
     role: 'Associate Solution Architect',

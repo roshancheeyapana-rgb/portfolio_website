@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Icon from './Icon'
@@ -8,38 +9,36 @@ const ICONS = {
 }
 
 export default function ProjectCard({ project, index }) {
-  const icon = ICONS[project.category[0]] || 'Cloud'
+  const [broken, setBroken] = useState(false)
+  const href = `#/project/${project.id}`
+  const base = import.meta.env.BASE_URL
+  const showImage = project.image && !broken
   return (
     <motion.li
-      layout
-      className={`card project-card tone-${(index % 4) + 1}`}
-      data-tilt
+      className="card j-proj"
       initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
     >
-      <div className="project-cover" aria-hidden="true">
-        <span className="cover-num">{String(index + 1).padStart(2, '0')}</span>
-        <span className="cover-icon"><Icon name={icon} size={30} /></span>
-        <span className="cover-badge">{project.type}</span>
-      </div>
-      <div className="project-body">
-        <p className="project-cat">{project.category.join(' · ')}</p>
-        <h3>{project.title}</h3>
-        <p className="muted">{project.summary}</p>
-        <ul className="chips chips-sm" aria-label="Technologies">
-          {project.tools.slice(0, 4).map((t) => (
-            <li className="chip" key={t}>{t}</li>
-          ))}
-        </ul>
-        <div className="project-foot">
-          <a href={`#/project/${project.id}`} className="btn btn-sm project-btn">
-            View case study <ArrowUpRight size={15} aria-hidden="true" />
-            <span className="sr-only">: {project.title}</span>
-          </a>
-        </div>
-      </div>
+      <a href={href} className="j-proj-media" aria-hidden="true" tabIndex={-1}>
+        {showImage ? (
+          <img src={`${base}${project.image.replace(/^\//, '')}`} alt="" loading="lazy" onError={() => setBroken(true)} />
+        ) : (
+          <span className="j-proj-cover"><Icon name={ICONS[project.category[0]] || 'Cloud'} size={40} /></span>
+        )}
+      </a>
+      <ul className="j-proj-tags" aria-label="Categories">
+        {project.category.slice(0, 3).map((c) => <li key={c}>{c}</li>)}
+      </ul>
+      <h3>{project.title}</h3>
+      <p>{project.summary}</p>
+      <a href={href} className="j-proj-cta">
+        View case study<span className="sr-only">: {project.title}</span>
+      </a>
+      <a href={href} className="j-proj-link" aria-hidden="true" tabIndex={-1}>
+        <ArrowUpRight size={20} />
+      </a>
     </motion.li>
   )
 }

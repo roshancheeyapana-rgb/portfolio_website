@@ -1,104 +1,93 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Rocket, User, Star, Cloud, Code2, MapPin } from 'lucide-react'
-import { profile } from '../data/profile'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud } from 'lucide-react'
+import { profile, contactHref, isPlaceholder } from '../data/profile'
 
 const item = {
   hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 }
 
-// Large rotating role headline. Static for reduced-motion users.
-function RotatingRole() {
-  const reduce = useReducedMotion()
-  const [i, setI] = useState(0)
-  const roles = profile.heroRoles
-  useEffect(() => {
-    if (reduce) return
-    const t = setInterval(() => setI((n) => (n + 1) % roles.length), 3200)
-    return () => clearInterval(t)
-  }, [reduce, roles.length])
-  return (
-    <div className="role-stage" aria-hidden="true">
-      <AnimatePresence mode="wait">
-        <motion.div key={i} className="role-words" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.4, ease: 'easeOut' }}>
-          {roles[i].map((w, k) => (
-            <motion.span key={w} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: k * 0.12, ease: [0.2, 0.8, 0.2, 1] }}>
-              {w}
-            </motion.span>
-          ))}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  )
-}
+// Only contacts that are actually filled in render as icons.
+const socials = [
+  { key: 'email', label: 'Email', Icon: Mail, href: `mailto:${profile.email}` },
+  { key: 'phone', label: 'Phone', Icon: Phone, href: `tel:${profile.phone.replace(/\s+/g, '')}` },
+  { key: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle, href: `https://wa.me/${profile.whatsapp}`, ext: true },
+  { key: 'linkedin', label: 'LinkedIn', Icon: Link2, href: profile.linkedin, ext: true },
+  { key: 'github', label: 'GitHub', Icon: GitBranch, href: profile.github, ext: true },
+].filter((s) => !isPlaceholder(profile[s.key]))
 
-// Greeting that reveals one word at a time, holds, then replays.
-function TypedGreeting({ text }) {
-  const reduce = useReducedMotion()
-  const words = text.split(' ')
-  const [n, setN] = useState(reduce ? words.length : 0)
-  useEffect(() => {
-    if (reduce) return
-    let t
-    if (n < words.length) t = setTimeout(() => setN(n + 1), n === 0 ? 400 : 380)
-    else t = setTimeout(() => setN(0), 3200)
-    return () => clearTimeout(t)
-  }, [n, reduce, words.length])
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <span className="typed" aria-hidden="true">
-        {words.slice(0, n).map((w, i) => (
-          <motion.span key={`${w}-${i}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-            {w}{' '}
-          </motion.span>
-        ))}
-        {!reduce && <span className="typed-cursor" />}
-      </span>
-    </>
-  )
-}
+const tags = [
+  { label: 'Cloud', value: 'AWS · Azure · GCP' },
+  { label: 'DevOps', value: 'CI/CD · Terraform · Kubernetes' },
+  { label: 'Full-Stack', value: 'React · FastAPI' },
+]
 
 export default function Hero() {
   return (
-    <section id="home" className="hero" aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true">
-        <span className="blob blob-1" />
-        <span className="blob blob-2" />
-        <span className="blob blob-3" />
-        <span className="hero-grid-lines" />
-      </div>
-      <div className="container hero-grid">
-        <motion.div className="hero-copy" initial="hidden" animate="show" transition={{ staggerChildren: 0.09 }}>
-          <motion.p variants={item} className="hello">
-            <span className="status-dot" aria-hidden="true" /> <TypedGreeting text={`Hi, I'm ${profile.name}`} />
+    <section id="home" className="j-hero" aria-labelledby="hero-title">
+      <span className="j-hero-glow" aria-hidden="true" />
+      <div className="container j-hero-wrap">
+        <motion.div className="j-hero-head" initial="hidden" animate="show" transition={{ staggerChildren: 0.1 }}>
+          <motion.p variants={item} className="j-hero-pill">
+            <Cloud size={15} aria-hidden="true" /> Cloud Solutions Architect · DevOps · Full-Stack
           </motion.p>
-          <div className="hero-head">
-            <h1 id="hero-title">
-              <span className="sr-only">{profile.name}: {profile.heroHeading}</span>
-              <RotatingRole />
-            </h1>
-            <motion.p variants={item} className="hero-lead">
-              <strong>{profile.heroHeading}</strong> {profile.supporting}
-            </motion.p>
-          </div>
-          <motion.div variants={item} className="cta-row">
-            <a href="#projects" className="btn btn-primary"><Rocket size={17} aria-hidden="true" /> View My Work <ArrowRight size={15} aria-hidden="true" /></a>
-            <a href="#profile" className="btn btn-ghost"><User size={17} aria-hidden="true" /> View Profile</a>
-          </motion.div>
+          <motion.h1 variants={item} id="hero-title">
+            I&apos;m <em>{profile.name}</em>
+            <Sparkles className="title-spark" size={30} aria-hidden="true" />
+          </motion.h1>
+          <motion.p variants={item} className="j-hero-sub">
+            Cloud Architect and DevOps Engineer based in {profile.location}
+          </motion.p>
         </motion.div>
 
-        <motion.aside className="glance" aria-label="At a glance" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
-          <p className="glance-title"><span className="glance-ico"><Star size={14} /></span> At a Glance</p>
-          <ul className="plain-list glance-rows">
-            <li><Star size={15} aria-hidden="true" /><span>Experience</span><strong>{profile.experience}</strong></li>
-            <li><Cloud size={15} aria-hidden="true" /><span>Cloud Platforms</span><strong>AWS · Azure · GCP</strong></li>
-            <li><Code2 size={15} aria-hidden="true" /><span>Expertise</span><strong>DevOps · Full-Stack</strong></li>
-            <li><MapPin size={15} aria-hidden="true" /><span>Location</span><strong>{profile.location}</strong></li>
-          </ul>
-          <p className="glance-status"><span className="status-dot" aria-hidden="true" /> {profile.availability}</p>
-        </motion.aside>
+        <a href={contactHref} className="j-badge" aria-label="Hire me: send an email">
+          <svg className="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <path id="j-ring-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+            </defs>
+            <text><textPath href="#j-ring-path">HIRE ME • OPEN TO WORK • LET&apos;S TALK •</textPath></text>
+          </svg>
+          <span className="j-badge-core"><ArrowDownRight size={20} aria-hidden="true" /></span>
+        </a>
+
+        <div className="j-hero-grid">
+          <motion.div className="j-hero-side left" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
+            <p className="j-side-label">Reach me on</p>
+            <ul className="j-social" aria-label="Contact links">
+              {socials.map(({ key, label, Icon, href, ext }) => (
+                <li key={key}>
+                  <a href={href} aria-label={label} title={label} {...(ext && { target: '_blank', rel: 'noopener noreferrer' })}>
+                    <Icon size={17} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="j-stat">
+              <strong>{profile.experience}</strong>
+              <span>of experience designing, automating and running cloud platforms on AWS, Azure and Google Cloud.</span>
+            </p>
+          </motion.div>
+
+          <motion.div className="j-hero-photo" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
+            <img src={profile.photo} alt={profile.photoAlt} fetchPriority="high" />
+            <div className="j-hero-cta">
+              <a href="#projects" className="j-btn j-btn-amber">Portfolio <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href={contactHref} className="j-btn j-btn-white">Hire Me <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+          </motion.div>
+
+          <motion.div className="j-hero-side right" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
+            <div className="j-quote">
+              <Quote size={22} aria-hidden="true" />
+              <p>{profile.heroHeading}</p>
+            </div>
+            <ul className="j-tags" aria-label="Specialities">
+              {tags.map((t) => (
+                <li key={t.label}>{t.label} <span>{t.value}</span></li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

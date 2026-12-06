@@ -56,8 +56,9 @@ export const isPlaceholder = (v) => !v || v.startsWith('YOUR_')
 
 export const navLinks = [
   { id: 'home', label: 'Home' },
-  { id: 'profile', label: 'Profile' },
   { id: 'services', label: 'Services' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'journey', label: 'Journey' },
 ]

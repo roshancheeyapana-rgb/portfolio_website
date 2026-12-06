@@ -7,10 +7,11 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
-import ProfileTabs from './sections/ProfileTabs'
 import Services from './sections/Services'
+import About from './sections/About'
 import Skills from './sections/Skills'
 import Projects from './sections/Projects'
+import Journey from './sections/Journey'
 import ClientValue from './sections/ClientValue'
 import Commitments from './sections/Commitments'
 import Testimonials from './sections/Testimonials'
@@ -51,12 +52,13 @@ export default function App() {
           <CaseStudy id={route.id} />
         ) : (
           <>
-            <Ticker />
             <Hero />
-            <ProfileTabs />
+            <Ticker />
             <Services />
+            <About />
             <Skills />
             <Projects />
+            <Journey />
             <ClientValue />
             <Commitments />
             <Testimonials />

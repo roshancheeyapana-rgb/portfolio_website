@@ -1,3 +1,19 @@
+// Highlighted tools for the grid at the top of the Skills section.
+export const tools = [
+  { name: 'AWS', note: 'EC2, ECS, EKS, Lambda, RDS', tag: 'Cloud', icon: 'Cloud' },
+  { name: 'Microsoft Azure', note: 'AKS, App Service, Key Vault', tag: 'Cloud', icon: 'Cloud' },
+  { name: 'Google Cloud', note: 'GKE, Cloud Run, BigQuery', tag: 'Cloud', icon: 'Cloud' },
+  { name: 'Terraform', note: 'Infrastructure as Code', tag: 'IaC', icon: 'Boxes' },
+  { name: 'Docker', note: 'Container images and builds', tag: 'Containers', icon: 'Container' },
+  { name: 'Kubernetes', note: 'EKS, AKS, GKE, Helm', tag: 'Orchestration', icon: 'Network' },
+  { name: 'GitHub Actions', note: 'CI/CD with OIDC auth', tag: 'CI/CD', icon: 'Workflow' },
+  { name: 'Azure DevOps', note: 'Repos, Pipelines, approvals', tag: 'CI/CD', icon: 'Workflow' },
+  { name: 'Argo CD', note: 'GitOps delivery', tag: 'GitOps', icon: 'Workflow' },
+  { name: 'Grafana & Prometheus', note: 'Dashboards and alerting', tag: 'Monitoring', icon: 'Activity' },
+  { name: 'Python & FastAPI', note: 'APIs and automation', tag: 'Backend', icon: 'Terminal' },
+  { name: 'React.js', note: 'Modern web interfaces', tag: 'Frontend', icon: 'AppWindow' },
+]
+
 export const skillGroups = [
   { title: 'Cloud Platforms', icon: 'Cloud', items: ['AWS', 'Microsoft Azure', 'Google Cloud Platform (GCP)'] },
   {

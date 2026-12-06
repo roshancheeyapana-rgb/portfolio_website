@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll } from 'framer-motion'
-import { Menu, X, Home, User, Wrench, Code2, FolderKanban } from 'lucide-react'
+import { Menu, X, Home, User, Wrench, Code2, FolderKanban, GraduationCap, ArrowUpRight } from 'lucide-react'
+import { profile, navLinks, contactHref } from '../data/profile'
 
-const navIcons = { home: Home, profile: User, services: Wrench, skills: Code2, projects: FolderKanban }
-import { profile, navLinks } from '../data/profile'
+const navIcons = { home: Home, about: User, services: Wrench, skills: Code2, projects: FolderKanban, journey: GraduationCap }
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -58,6 +58,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+        <a href={contactHref} className="nav-cta">Let&apos;s Talk <ArrowUpRight size={14} aria-hidden="true" /></a>
         <button
           type="button"
           className="icon-btn nav-toggle"
