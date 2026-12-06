@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud, Workflow, Code2 } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud, Workflow, Code2, MapPin } from 'lucide-react'
 import { profile, contactHref, isPlaceholder } from '../data/profile'
 
 const item = {
@@ -28,17 +28,16 @@ export default function Hero() {
       <span className="j-hero-glow" aria-hidden="true" />
       <div className="container j-hero-wrap">
         <motion.div className="j-hero-head" initial="hidden" animate="show" transition={{ staggerChildren: 0.1 }}>
-          <motion.p variants={item} className="j-hero-pill">
-            <Cloud size={15} aria-hidden="true" />
-            <span className="pill-full">Cloud Solutions Architect · DevOps · Full-Stack</span>
-            <span className="pill-short" aria-hidden="true">Cloud · DevOps · Full-Stack</span>
-          </motion.p>
           <motion.h1 variants={item} id="hero-title">
             I&apos;m <em>{profile.name}</em>
             <Sparkles className="title-spark" size={30} aria-hidden="true" />
           </motion.h1>
           <motion.p variants={item} className="j-hero-sub">
-            Cloud Architect and DevOps Engineer based in {profile.location}
+            <span className="j-sub-role">Cloud Architect</span>
+            <span className="j-sub-amp" aria-hidden="true">&amp;</span>
+            <span className="j-sub-role">DevOps Engineer</span>
+            <span className="j-sub-sep" aria-hidden="true" />
+            <span className="j-sub-loc"><MapPin size={15} aria-hidden="true" /> {profile.location}</span>
           </motion.p>
         </motion.div>
 
