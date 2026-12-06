@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import Icon from './Icon'
 
 const ICONS = {
@@ -20,22 +20,22 @@ export default function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
+      // The whole card opens the case study; the links inside handle their own clicks.
+      onClick={(e) => { if (!e.target.closest('a')) window.location.hash = href }}
     >
-      <a href={href} className="j-proj-media" aria-hidden="true" tabIndex={-1}>
+      <a href={href} className="j-proj-media" aria-label={`View details: ${project.title}`}>
         {showImage ? (
           <img src={`${base}${project.image.replace(/^\//, '')}`} alt="" loading="lazy" onError={() => setBroken(true)} />
         ) : (
           <span className="j-proj-cover"><Icon name={ICONS[project.category[0]] || 'Cloud'} size={40} /></span>
         )}
+        <span className="j-proj-view" aria-hidden="true"><Eye size={16} /> View details</span>
       </a>
       <ul className="j-proj-tags" aria-label="Categories">
         {project.category.slice(0, 3).map((c) => <li key={c}>{c}</li>)}
       </ul>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
-      <a href={href} className="j-proj-link" aria-label={`View case study: ${project.title}`}>
-        <ArrowUpRight size={20} aria-hidden="true" />
-      </a>
     </motion.li>
   )
 }
