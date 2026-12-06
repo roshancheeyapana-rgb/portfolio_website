@@ -6,7 +6,7 @@ export const profile = {
   brandShort: 'RC',
   role: 'Cloud Solutions Architect | DevOps Engineer | Full-Stack Developer',
   eyebrow: 'CLOUD • DEVOPS • FULL-STACK',
-  heroHeading: 'Building secure cloud infrastructure and scalable applications.',
+  heroHeading: 'From cloud architecture to full-stack development, transforming ideas into impactful technology.',
   supporting:
     'I design, automate, and build secure, scalable cloud infrastructure and modern applications across AWS, Azure, and Google Cloud.',
   intro: [

@@ -339,3 +339,9 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
 @media (max-width: 480px) { .j-sub-sep { display: none; } .j-sub-loc { flex-basis: 100%; justify-content: center; } }
 
 .j-sub-amp { font-style: normal; margin-left: .6rem; }
+
+/* quote shown on mobile now that the roles card is gone */
+@media (max-width: 899px) {
+  .j-quote { display: block; text-align: center; max-width: 34ch; margin: 0 auto .5rem; }
+  .j-quote svg { display: block; margin: 0 auto .4rem; }
+}

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud, Workflow, Code2, MapPin } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, MapPin } from 'lucide-react'
 import { profile, contactHref, isPlaceholder } from '../data/profile'
 
 const item = {
@@ -15,12 +15,6 @@ const socials = [
   { key: 'linkedin', label: 'LinkedIn', Icon: Link2, href: profile.linkedin, ext: true },
   { key: 'github', label: 'GitHub', Icon: GitBranch, href: profile.github, ext: true },
 ].filter((s) => !isPlaceholder(profile[s.key]))
-
-const roles = [
-  { label: 'Cloud Architect', Icon: Cloud },
-  { label: 'DevOps Engineer', Icon: Workflow },
-  { label: 'Full-Stack Developer', Icon: Code2 },
-]
 
 export default function Hero() {
   return (
@@ -83,11 +77,6 @@ export default function Hero() {
               <Quote size={22} aria-hidden="true" />
               <p>{profile.heroHeading}</p>
             </div>
-            <ul className="j-roles" aria-label="Roles">
-              {roles.map(({ label, Icon }) => (
-                <li key={label}><Icon size={15} aria-hidden="true" /> {label}</li>
-              ))}
-            </ul>
           </motion.div>
         </div>
       </div>
