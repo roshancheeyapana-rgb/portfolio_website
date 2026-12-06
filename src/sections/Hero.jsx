@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, Mail, Phone, MessageCircle, Link2, GitBranch, Quote, Sparkles, Cloud, Workflow, Code2 } from 'lucide-react'
 import { profile, contactHref, isPlaceholder } from '../data/profile'
 
 const item = {
@@ -16,10 +16,10 @@ const socials = [
   { key: 'github', label: 'GitHub', Icon: GitBranch, href: profile.github, ext: true },
 ].filter((s) => !isPlaceholder(profile[s.key]))
 
-const tags = [
-  { label: 'Cloud', value: 'AWS · Azure · GCP' },
-  { label: 'DevOps', value: 'CI/CD · Terraform · Kubernetes' },
-  { label: 'Full-Stack', value: 'React · FastAPI' },
+const roles = [
+  { label: 'Cloud Architect', Icon: Cloud },
+  { label: 'DevOps Engineer', Icon: Workflow },
+  { label: 'Full-Stack Developer', Icon: Code2 },
 ]
 
 export default function Hero() {
@@ -81,9 +81,9 @@ export default function Hero() {
               <Quote size={22} aria-hidden="true" />
               <p>{profile.heroHeading}</p>
             </div>
-            <ul className="j-tags" aria-label="Specialities">
-              {tags.map((t) => (
-                <li key={t.label}>{t.label} <span>{t.value}</span></li>
+            <ul className="j-roles" aria-label="Roles">
+              {roles.map(({ label, Icon }) => (
+                <li key={label}><Icon size={15} aria-hidden="true" /> {label}</li>
               ))}
             </ul>
           </motion.div>

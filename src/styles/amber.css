@@ -58,10 +58,14 @@ html[data-theme] .eyebrow::before { content: ''; display: inline-block; width: 2
 .j-stat span { font-size: .85rem; color: var(--text-muted); line-height: 1.5; }
 .j-quote { margin: 0 0 2rem; }
 .j-quote svg { color: var(--accent); }
-.j-quote p { margin: .35rem 0 0; font-size: .95rem; color: #fff; font-weight: 600; line-height: 1.5; }
-.j-tags { display: grid; gap: .5rem; justify-items: end; list-style: none; margin: 0; padding: 0; }
-.j-tags li { display: flex; align-items: center; gap: .6rem; font-size: .78rem; font-weight: 600; color: var(--text-muted); }
-.j-tags li span { padding: .32rem .7rem; border-radius: 999px; background: var(--accent); color: #111; font-weight: 700; font-size: .72rem; }
+.j-quote p { margin: .45rem 0 0; font-size: 1.05rem; color: #fff; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
+.j-roles { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.j-roles li { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: 999px; background: #1e1e1e; border: 1px solid var(--border); color: #fff; font-size: .82rem; font-weight: 700; transition: background .2s, color .2s, border-color .2s; }
+.j-roles li svg { color: var(--accent); }
+.j-roles li:first-child { background: var(--accent); border-color: var(--accent); color: #111; }
+.j-roles li:first-child svg { color: #111; }
+.j-roles li:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+.j-roles li:hover svg { color: #111; }
 .j-hero-photo { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; }
 .j-hero-photo::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 100%; height: 76%; transform: translateX(-50%); border-radius: 240px 240px 0 0; background: linear-gradient(180deg, #2a2a2a, #151515); border: 1px solid var(--border); border-bottom: 0; }
 .j-hero-photo img { position: relative; width: min(100%, 440px); height: auto; display: block; filter: drop-shadow(0 24px 40px rgba(0,0,0,.65)); }
@@ -76,7 +80,7 @@ html[data-theme] .eyebrow::before { content: ''; display: inline-block; width: 2
   .j-hero-photo { flex-direction: column; align-items: center; }
   .j-hero-photo::before { height: 60%; }
   .j-hero-side, .j-hero-side.right { padding-bottom: 0; max-width: none; justify-self: stretch; text-align: left; }
-  .j-tags { justify-items: start; }
+  .j-roles { justify-content: flex-start; }
   .j-social { margin-bottom: 1.25rem; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .j-hero-grid { grid-template-columns: 1fr 1fr; } .j-hero-photo { grid-column: 1 / -1; } }
