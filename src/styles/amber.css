@@ -355,3 +355,12 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
 @media (max-width: 760px) { .j-acc { grid-template-columns: 1fr; gap: .75rem; } .j-acc-body { padding-left: 1rem; } }
 
 .j-acc > li.is-open { background: var(--accent); border-color: var(--accent); }
+
+/* open service card: lighter black, white text, no amber fill */
+.j-acc > li.is-open { background: #262626; border-color: #3a3a3a; }
+.is-open .j-acc-btn { color: #fff; }
+.is-open .j-acc-num { color: var(--accent); }
+.is-open .j-acc-arrow { background: var(--accent); color: #111; }
+.j-acc-body { color: #fff; }
+.j-acc-tags li { background: #161616; border: 1px solid #3a3a3a; color: #fff; }
+.j-acc-body p { color: var(--text-muted); }
