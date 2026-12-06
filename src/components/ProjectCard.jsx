@@ -33,11 +33,8 @@ export default function ProjectCard({ project, index }) {
       </ul>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
-      <a href={href} className="j-proj-cta">
-        View case study<span className="sr-only">: {project.title}</span>
-      </a>
-      <a href={href} className="j-proj-link" aria-hidden="true" tabIndex={-1}>
-        <ArrowUpRight size={20} />
+      <a href={href} className="j-proj-link" aria-label={`View case study: ${project.title}`}>
+        <ArrowUpRight size={20} aria-hidden="true" />
       </a>
     </motion.li>
   )
