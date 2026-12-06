@@ -1,4 +1,4 @@
-import { Mail, Phone, MessageCircle, ArrowUpRight, ArrowUp } from 'lucide-react'
+import { Mail, Phone, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { profile, navLinks, contactLinks, contactHref } from '../data/profile'
 
 const icons = { Mail, Phone, MessageCircle }
@@ -58,7 +58,6 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="muted">© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-          <a href="#home" className="to-top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
         </div>
       </div>
     </footer>
