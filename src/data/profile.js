@@ -55,14 +55,6 @@ export const techLogos = [
   { name: 'GitHub', file: 'github.svg' },
 ]
 
-// Client-facing strip under the hero. Qualitative, based on Resume.pdf: no invented metrics.
-export const heroBenefits = [
-  { icon: 'ShieldCheck', title: 'Secure by design', text: 'Least-privilege access, encryption, and network segmentation built in.' },
-  { icon: 'Workflow', title: 'Automated delivery', text: 'CI/CD and Terraform for repeatable, low-risk releases.' },
-  { icon: 'PiggyBank', title: 'Cost-aware cloud', text: 'Right-sized resources and architecture reviewed for cost.' },
-  { icon: 'LifeBuoy', title: 'Production support', text: 'Monitoring and alerting that catch problems early.' },
-]
-
 // Contact is by email (no on-page form).
 export const contactHref = `mailto:${profile.email}`
 export const contactLinks = [

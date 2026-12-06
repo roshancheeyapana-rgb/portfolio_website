@@ -7,7 +7,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
-import Benefits from './sections/Benefits'
 import ProfileTabs from './sections/ProfileTabs'
 import Services from './sections/Services'
 import Skills from './sections/Skills'
@@ -52,7 +51,6 @@ export default function App() {
           <>
             <Ticker />
             <Hero />
-            <Benefits />
             <ProfileTabs />
             <Services />
             <Skills />
