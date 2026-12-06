@@ -369,3 +369,8 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
 .j-acc-tags { display: grid; gap: .4rem; margin: 0 0 .9rem; }
 .j-acc-tags li { display: flex; align-items: flex-start; gap: .6rem; background: transparent; border: 0; padding: 0; border-radius: 0; font-size: .92rem; font-weight: 500; color: #fff; }
 .j-acc-tags li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: .5em; }
+
+/* footer navigate links as inline pill buttons */
+.footer-links { display: flex !important; flex-wrap: wrap; gap: .5rem !important; }
+html[data-theme] .footer-links a { display: inline-flex; align-items: center; padding: .5rem .95rem; border-radius: 999px; background: #1e1e1e; border: 1px solid var(--border); color: #fff !important; font-size: .86rem; font-weight: 600; transition: background .2s, border-color .2s, color .2s; }
+html[data-theme] .footer-links a:hover { padding-left: .95rem; background: var(--accent); border-color: var(--accent); color: #111 !important; }
