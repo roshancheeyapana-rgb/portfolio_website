@@ -5,6 +5,7 @@ import useSmoothScroll from './hooks/useSmoothScroll'
 import useHashRoute from './hooks/useHashRoute'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ScrollTop from './components/ScrollTop'
 import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
 import Services from './sections/Services'
@@ -66,6 +67,7 @@ export default function App() {
         )}
       </main>
       <Footer />
+      <ScrollTop />
     </MotionConfig>
   )
 }
