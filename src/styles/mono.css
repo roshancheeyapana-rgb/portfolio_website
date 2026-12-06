@@ -1057,3 +1057,6 @@ html::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 /* back button beats the generic dark-theme ghost-button rule */
 html[data-theme='dark'] .case-back .back-btn { background: var(--accent) !important; border-color: var(--accent) !important; color: #111309 !important; }
 html[data-theme='dark'] .case-back .back-btn:hover { background: var(--accent-strong) !important; border-color: var(--accent-strong) !important; }
+/* ticker sits directly under the sticky header, above the hero */
+.ticker { padding: .7rem 0; }
+.ticker + .hero { border-top: 0; }

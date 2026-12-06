@@ -50,8 +50,8 @@ export default function App() {
           <CaseStudy id={route.id} />
         ) : (
           <>
-            <Hero />
             <Ticker />
+            <Hero />
             <Benefits />
             <ProfileTabs />
             <Services />
