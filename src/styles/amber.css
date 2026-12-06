@@ -364,3 +364,8 @@ details.j-jrow[open] summary .org::after { content: ' · Show less'; }
 .j-acc-body { color: #fff; }
 .j-acc-tags li { background: #161616; border: 1px solid #3a3a3a; color: #fff; }
 .j-acc-body p { color: var(--text-muted); }
+
+/* service points as a plain dotted list, no pills */
+.j-acc-tags { display: grid; gap: .4rem; margin: 0 0 .9rem; }
+.j-acc-tags li { display: flex; align-items: flex-start; gap: .6rem; background: transparent; border: 0; padding: 0; border-radius: 0; font-size: .92rem; font-weight: 500; color: #fff; }
+.j-acc-tags li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: .5em; }
