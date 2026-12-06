@@ -1084,3 +1084,26 @@ html[data-theme='dark'] .hero::after { background: var(--border); }
 html[data-theme='dark'] .value-card:hover .value-ico { background: var(--accent); color: #fff; }
 @media (max-width: 1100px) { .value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .value-grid { grid-template-columns: 1fr; gap: .8rem; } }
+
+/* ── client feedback / star ratings ────────────────────────────── */
+.rating-summary { display: inline-flex; align-items: center; gap: .75rem; margin: -.5rem 0 1.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .9rem; color: var(--text-muted); }
+.rating-summary strong { color: #fff; font-size: 1rem; }
+.stars { display: inline-flex; gap: 2px; }
+.star { color: #4a4a4a; fill: #4a4a4a; }
+.star.on { color: var(--accent); fill: var(--accent); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin: 0; padding: 0; }
+.testi-card { display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem !important; position: relative; }
+.testi-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.testi-sample { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; border: 1px dashed var(--accent-line); color: var(--accent); }
+.testi-quote-ico { color: var(--accent); opacity: .7; }
+.testi-quote { margin: 0; flex: 1; }
+.testi-quote p { margin: 0; font-size: .95rem; line-height: 1.7; color: var(--text); }
+.testi-author { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.testi-author div { display: grid; line-height: 1.3; }
+.testi-author strong { color: #fff; font-size: .95rem; }
+.testi-author span:not(.testi-avatar) { font-size: .82rem; color: var(--text-muted); }
+.testi-avatar { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; flex: none; }
+.testi-proj { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; color: var(--text-muted) !important; text-decoration: none; }
+.testi-proj:hover { color: var(--accent) !important; }
+@media (max-width: 1100px) { .testi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .testi-grid { grid-template-columns: 1fr; gap: .8rem; } }
